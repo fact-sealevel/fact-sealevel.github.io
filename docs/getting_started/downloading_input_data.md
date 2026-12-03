@@ -198,3 +198,16 @@ mkdir -p data/module_specific_input_data/nzinsargps-verticallandmotion
 curl -L https://zenodo.org/record/7478192/files/NZInsarGPS_verticallandmotion_preprocess_data.tgz -o data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGPS_verticallandmotion_preprocess_data.tgz
 tar -xzf data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGPS_verticallandmotion_preprocess_data.tgz -C data/module_specific_input_data/nzinsargps-verticallandmotion
 ```
+
+### lin26-ais
+
+Download size: 12.5 MB
+```
+mkdir -p data/module_specific_input_data/lin26-ais
+# download and unzip to specified dir
+curl -L https://zenodo.org/records/24562702/files/lin26-ais-inputs.tgz -o data/module_specific_input_data/lin26-ais/lin26_ais_inputs.tgz
+tar -xzf data/module_specific_input_data/lin26-ais/lin26_ais_inputs.tgz -C data/module_specific_input_data/lin26-ais
+#remove top-level dir
+mv data/module_specific_input_data/lin26-ais/data/* data/module_specific_input_data/lin26-ais/ && rmdir data/module_specific_input_data/lin26-ais/data
+```
+
