@@ -4,7 +4,7 @@ icon: lucide/rocket
 
 # Welcome! :wave:
 
-Welcome to the FACT-Sealevel documentation site! This is the home page for the Framework for Assessing Changes to Sea-level 2 (FACTS2) project. On this site, you will find an overview of FACTS, including links to different components of the FACTS ecosystem as well as tutorials and documentation for both contributors and users. All code associated with FACTS is in the [fact-sealevel](https://github.com/fact-sealevel) GitHub organization. 
+Welcome to the FACT-Sealevel documentation site! This is the home page for the Framework for Assessing Changes to Sea-level 2 (FACTS2) project. Here, you'll find an overview of FACTS, including links to different components of the FACTS ecosystem as well as tutorials and documentation for both contributors and users. All code associated with FACTS is in the [fact-sealevel](https://github.com/fact-sealevel) GitHub organization. 
 
 !!! warning 
 
@@ -22,6 +22,7 @@ FACTS2 is made up of a suite of independent, command-line applications (or, "mod
 
 Typically, researchers link these modules together in specific ways to estimate distributions of sea level change. The linked modules are known as a FACTS experiment.
 
+---
 
 ## How to use this page
 
@@ -58,6 +59,7 @@ Typically, researchers link these modules together in specific ways to estimate 
     All components of FACTS2 are located in the fact-sealevel GitHub organization. Learn about the different components of the FACTS2 ecosystem here.
 
     [:octicons-arrow-right-24: fact-sealevel overview](fact_sealevel_overview/index.md)
+
     ---
 
 ---

@@ -22,10 +22,11 @@ nav = [
   { "Module Contributor Guide" = [
       "module_contributor_docs/index.md",
           {"Module Requirements" = "module_contributor_docs/module_requirements.md"},
-          {"Tutorial: Building a FACTS Module" = "module_contributor_docs/build_facts_module_tutorial.md"},
-          {"Tutorial: Submitting a module to the FACTS Module Registry" = "module_contributor_docs/submit_module_to_fmr_tutorial.md"},
-          {"Packaging module input data" = "module_contributor_docs/packaging_module_input_data.md"},
+          {"Module Input Data Guidelines" = "module_contributor_docs/module_input_data_guidelines.md"},
           {"Module Template Overview" = "module_contributor_docs/module_template_overview.md"},
+          {"Tutorial 1: Building a FACTS Module" = "module_contributor_docs/build_facts_module_tutorial.md"},
+          {"Tutorial 2: Submitting a module to the FACTS Module Registry" = "module_contributor_docs/submit_module_to_fmr_tutorial.md"},
+          {"Tutorial 3: Packaging module input data" = "module_contributor_docs/packaging_module_input_data.md"},
   ]
   },
   { "About FACTS"= [
@@ -150,7 +151,7 @@ pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
 pymdownx.snippets = {
-   base_path = "includes",
+   base_path = ["includes", "."],
 }
 pymdownx.superfences = {
   custom_fences = [

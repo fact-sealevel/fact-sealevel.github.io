@@ -1,4 +1,4 @@
-# Tutorial: Building the `gopher-buckets` module
+# Tutorial 1: Building the `gopher-buckets` module
 ![Gophers contemplating their contribution to sea-level change.](../assets/images/15eraas.sp_-1100x581.jpg){width="300", align=right}
 
 !!! note
@@ -169,8 +169,63 @@ git push origin my-feature-branch
 
 Then open a pull request into `main` on GitHub. Once the pull request is merged into `main`, the `container` workflow builds your module's container image and publishes it with the `edge` tag. After it has run, [make the image public](#make-the-container-image-public).
 
-## 14. Input data comes later
-If your module reads its own input data, you don't need to archive it yet. You'll package and publish it after drafting your module's registry entry, in [step 6 of the contributor steps](index.md#step-6-package-and-publish-your-modules-input-data-if-needed).
+## 14. Prepare and publish your module's input data
+If your module reads its own input data, prepare it and publish it in a Zenodo record now, following the [module input data guidelines](module_input_data_guidelines.md). Later, the [Packaging module input data](packaging_module_input_data.md) tutorial shows you how to write the commands FACTS users will run to download it.
+
+In some existing FACTS [modules](https://github.com/fact-sealevel/fittedismip-gris), you will see a grd-fingerprint data archive listed alongside the module's input data. This is leftover from a previous way of applying gravitational, rotational, and deformational fingerprinting and is no longer needed here.
+
+### Choose what goes in the archive
+For gopher-buckets, `data/input/` holds two files:
+
+- `bucket_size.csv` is a CSV file, which is a [portable format](module_input_data_guidelines.md#1-use-stable-portable-file-formats).
+- `climate.nc` comes from another module at run time, so it [stays out of the archive](module_input_data_guidelines.md#3-include-only-module-specific-data).
+- `bucket_size.csv` sits at the top of `data/input/`, so its path in the module YAML will be `bucket_size.csv` ([guideline 2](module_input_data_guidelines.md#2-organize-the-data-the-way-your-module-reads-it)).
+
+### Build the archive
+Build the archive from **inside** your input directory ([guideline 5](module_input_data_guidelines.md#5-dont-wrap-the-contents-in-an-extra-top-level-folder)), leaving out junk files ([guideline 6](module_input_data_guidelines.md#6-keep-archives-free-of-junk-files)). For gopher-buckets, from the repository root:
+
+```bash
+cd data/input
+COPYFILE_DISABLE=1 tar --exclude='.DS_Store' -czf ../../gopher_buckets_project_data.tgz bucket_size.csv
+cd -
+```
+(COPYFILE_DISABLE=1 is a macOS specific setting to prevent extra metadata from being included)
+
+If all the files in your input directory belong in the archive, use `*` instead of listing them. Don't commit the archive to your repository; you'll upload it to Zenodo.
+
+Check the contents. Each path should start with one of your own files or directories (a `./` at the start is harmless), and there should be no junk files:
+
+```
+$ tar -tzf gopher_buckets_project_data.tgz
+bucket_size.csv
+```
+
+Not this:
+
+```
+$ tar -tzf gopher_buckets_project_data.tgz
+input/bucket_size.csv          <- users would end up with gopher-buckets/input/bucket_size.csv
+```
+
+### Publish the archive on Zenodo
+Publish the archive(s) in a Zenodo record. In the [registry tutorial](submit_module_to_fmr_tutorial.md), you'll list the record's download URLs at the top of your module YAML.
+
+1. Create a new upload on [Zenodo](https://zenodo.org), upload your `.tgz` file(s), add a title, description, authors, and license, then **publish**. In the description, include or link to instructions for generating the data (required; see [Module requirements](module_requirements.md#4-publicly-archived-input-data)).
+
+    !!! tip "No Zenodo account?"
+        We're happy to upload the record for you in the fact-sealevel Zenodo community. Reach out on GitHub or in the FACTS Slack workspace.
+
+2. Copy the download URL of each file. Use this form:
+   ```
+   https://zenodo.org/records/<record-id>/files/<archive-name>.tgz
+   ```
+3. Update your module's README so that its setup instructions download the data from the record into your input directory, for example:
+   ```bash
+   mkdir -p ./data/input
+   curl -L https://zenodo.org/records/<record-id>/files/<archive-name>.tgz | tar -xz -C ./data/input
+   ```
+
+To update your data later, publish a new version of the record ([guideline 7](module_input_data_guidelines.md#7-publish-the-data-with-a-doi-and-instructions-for-generating-it)).
 
 ## 15. Check that your module is ready to release
 Before you issue a release, go through the [ready-to-release checklist](index.md#step-3-build-your-module) at the end of step 3 of the contributor steps. Then continue with [step 4: Issue a release](index.md#step-4-issue-a-release).
@@ -178,4 +233,4 @@ Before you issue a release, go through the [ready-to-release checklist](index.md
 ## Recap
 In this tutorial, we created a working command line application that generates projections of global mean sea level change due to a made-up physical process, gophers dumping water into the ocean. Our module has its own GitHub repository and a Dockerfile that builds the image associated with the module's software dependencies. We enabled GitHub Actions that builds the image and uploads it to the container registry. 
 
-Head to the next tutorial to learn how to make an entry in the FACTS-module-registry for hte module we've just created.
+Head to the [tutorial 2](submit_module_to_fmr_tutorial.md) to learn how to make an entry in the FACTS-module-registry for the module we've just created.
