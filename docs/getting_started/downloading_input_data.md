@@ -37,7 +37,7 @@ This is the maintained list of download commands for FACTS modules. Each section
 !!! Note
     Each module's Zenodo URLs are also recorded in the `# Input data archive:` comment at the top of its YAML in the [facts-module-registry](https://github.com/fact-sealevel/facts-module-registry). If a URL here doesn't match the registry, the registry is correct. Please [open an issue](https://github.com/fact-sealevel/fact-sealevel.github.io/issues) so we can fix this page.
 
-Adding a new module? See [Packaging module input data](../module_contributor_docs/packaging_module_input_data.md) for how to package and publish its data and add it to this list.
+Adding a new module? See [Packaging module input data](../module_contributor_docs/packaging_module_input_data.md) for how to add it to this list.
 
 ### fair-temperature
 
