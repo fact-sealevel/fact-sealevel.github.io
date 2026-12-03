@@ -15,7 +15,7 @@ For greater detail on each section of the yaml, see [about module YAML files](ab
  
 module_name: "my-module"
 container_image: "ghcr.io/<owner>/my-module:0.1.0" #<owner> is the GitHub account or organization that owns the module repository
-command: "main"  #name of function called in CLI.py to run module
+command: "main"  #subcommand FEB passes to the container; "main" means none (the image's default command)
 uses_climate_file: true #True if module can accept projections generated in the climate step of a FACTS experiment
 climate_file_required: true #True if module *requires* climate projections from climate step of FACTS experiment
  
