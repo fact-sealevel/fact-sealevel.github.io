@@ -22,7 +22,7 @@ Covered in tutorial steps [8](build_facts_module_tutorial.md#8-make-a-docker-con
 ## 4. Publicly archived input data
 If the module reads its own input data, the data must be publicly archived with a DOI, along with instructions for generating it. We recommend a Zenodo record. If you'd rather archive the data somewhere else, or would like us to create the record in the fact-sealevel Zenodo community, reach out to the FACTS development team.
 
-Covered in [Packaging module input data](packaging_module_input_data.md).
+See the [module input data guidelines](module_input_data_guidelines.md). Covered in [tutorial step 14](build_facts_module_tutorial.md#14-prepare-and-publish-your-modules-input-data) and [Packaging module input data](packaging_module_input_data.md).
 
 ## 5. An entry in the FACTS module registry
 The [FACTS module registry](https://github.com/fact-sealevel/facts-module-registry) has a directory named after the module, containing a module YAML file (for example, `gopher_buckets_module.yaml`). The YAML must follow the same structure as existing entries; start from the [empty module YAML](../fact_sealevel_overview/fmr/empty_module_yaml.md).

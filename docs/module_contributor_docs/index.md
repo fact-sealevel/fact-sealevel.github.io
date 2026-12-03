@@ -26,19 +26,17 @@ The [module-building tutorial](build_facts_module_tutorial.md) walks through bui
 - [ ] Checks executed by running `just validate` pass successfully, 
 - [ ] GitHub Actions are enabled, with the `container` workflow succeeding on your latest push to `main`
 - [ ] Module repository has a public container image that you can pull without logging in ([Make the container image public](build_facts_module_tutorial.md#make-the-container-image-public))
-- [ ] A `README.md` describing the module and how to run it, and a `CHANGELOG.md` entry for the version you're about to release.  
-
-Eventually, input data ingested by your module will need to be publicly archived (ie. in a Zenodo record) but that is not necessary at this point (See [step 6](#step-6-package-and-publish-your-modules-input-data-if-needed))
-
+- [ ] A `README.md` describing the module and how to run it, and a `CHANGELOG.md` entry for the version you're about to release,
+- [ ] If your module reads its own input data, the input data follows the established [guidelines](module_input_data_guidelines.md) and is archived as a publicly-available Zenodo record, or equivalent ([tutorial step 14](build_facts_module_tutorial.md#publish-the-archive-on-zenodo)).
 
 ### Step 4: Issue a release
-Your module's registry entry points to a versioned container image, so the module needs a tagged release. If you are unsure about this process, feel free to reach out to a member of the FACTS development team.
+Your module's registry entry points to a versioned container image, so the module needs a tagged release. You can read more about managing GitHub releases [here](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). We recommend using [semantic versioning](https://semver.org/) to label your releases, meaning that your first release would be `0.1.0`. If you are unsure about this process, feel free to reach out to a member of the FACTS development team and we are happy to help.
 
 ### Step 5: Draft your module's registry entry
-A module registry entry is how the [facts-experiment-builder](https://github.com/fact-sealevel/facts-experiment-builder) communicates with FACTS modules. Write a module YAML and open a draft pull request in the [FACTS module registry](https://github.com/fact-sealevel/facts-module-registry). See the [registry tutorial](submit_module_to_fmr_tutorial.md) for a walk-through of the steps included in this process. If your module reads input data, use placeholders for the `# Input data archive:` URLs for now.
+A module registry entry is how the [facts-experiment-builder](https://github.com/fact-sealevel/facts-experiment-builder) communicates with FACTS modules. Write a module YAML and open a draft pull request in the [FACTS module registry](https://github.com/fact-sealevel/facts-module-registry). See the [registry tutorial](submit_module_to_fmr_tutorial.md) for a walk-through of the steps included in this process.
 
-### Step 6: Package and publish your module's input data (if needed)
-If your module reads input data, package it so that users can download it into `module_specific_input_data/<your-module>/` and run your module with no extra steps. [Packaging module input data](packaging_module_input_data.md) uses your draft YAML to check the layout, then walks you through publishing on [Zenodo](https://zenodo.org), adding the URL(s) to your YAML, marking your registry PR ready for review, and opening a PR to this docs site with your download commands so that future users can download the data (see [Open your pull requests](packaging_module_input_data.md#open-your-pull-requests)).
+### Step 6: Add your module's input data to the download page (if needed)
+If your module reads input data, write the commands users will run to download it from your Zenodo record into `module_specific_input_data/<your-module>/`, so they can run your module with no extra steps. [Packaging module input data](packaging_module_input_data.md) walks you through writing and testing these commands with your draft YAML, adding the URL(s) to your YAML, marking your registry PR ready for review, and opening a PR to this docs site with your download commands (see [Open your pull requests](packaging_module_input_data.md#open-your-pull-requests)).
 
 Skip this step if your module only uses the outputs of other modules. In that case, mark your registry PR ready for review once the YAML is complete.
 
