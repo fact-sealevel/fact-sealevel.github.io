@@ -262,18 +262,10 @@ From the command line:
     git commit -m "Add download instructions for my-module"
     git push -u origin add-my-module-data
     ```
-4. Open this link, replacing `<your-username>` and the branch name. It opens a pull request with the description template already filled in:
-    ```text
-    https://github.com/fact-sealevel/fact-sealevel.github.io/compare/main...<your-username>:add-my-module-data?quick_pull=1&template=module_input_data.md
-    ```
-
-In the pull request description, link to your module's registry entry or registry pull request.
-
-??? example "Pull request description template"
-
-    ````markdown
-    --8<-- ".github/PULL_REQUEST_TEMPLATE/module_input_data.md"
-    ````
+4. Open a Pull Request. In the PR description, use the template below:
+````markdown
+--8<-- ".github/PULL_REQUEST_TEMPLATE/module_input_data.md"
+````
 
 ### Final checklist
 
