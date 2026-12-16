@@ -1,14 +1,3 @@
-<!--
-DRAFT — still open before publishing (this comment doesn't render):
-
-1. facts-total (main) doesn't accept the new GMSL layout or the singular RSL names.
-   Plan: plans/facts_total_new_layout.md. Until it ships, keep the warning below.
-2. gopher-buckets' io.py doesn't validate the GMSL layout yet, and its BUDGET_TERMS
-   lacks sterodynamics and verticallandmotion.
-   Proposed change: plans/gopher_buckets_gmsl_io.patch. The module template needs it too.
-3. This page isn't in the nav in zensical.toml yet.
--->
-
 # FACTS Output Types
 
 A FACTS experiment runs in steps, and each step reads the projections the previous step wrote. A climate module writes temperature projections; sea-level modules read them and write global mean sea-level (GMSL) projections; those are localized and totaled into relative sea-level (RSL) projections; and extreme sea-level (ESL) modules read the totals. Any module can be used in a step, as long as it reads and writes files in the formats on this page.
