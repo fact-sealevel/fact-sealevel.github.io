@@ -6,16 +6,18 @@ This page describes each format: the variable names, dimensions, units and attri
 
 If you're unsure which format applies to your module, reach out to the FACTS development team. We're happy to help.
 
-!!! warning "The GMSL and RSL formats are changing"
+!!! warning "The climate, GMSL and RSL formats are changing"
     GMSL projections are moving to a new layout that `grd-fingerprint` uses to localize them, described [below](#global-mean-sea-level-gmsl-projections). Most existing modules still write the legacy [GMSL](#legacy-gmsl-layout) and [RSL](#legacy-rsl-layout) layouts. **New modules should use the new layouts.** `facts-total` doesn't read them yet; an update is planned.
+
+    Climate projections are also moving to a [new layout](#climate-projections). `fair-temperature` and `fair2-climate` still write the [legacy climate layout](#legacy-climate-layout), and most sea-level modules only read that one. The next releases of both climate modules will write the new layout, plus [temporary legacy files](#legacy-climate-layout) for modules that haven't been updated.
 
 ## Conventions for every format
 
 - **File format:** NetCDF4, one file per output. Give the full path of each output file as a CLI option (for example `--output-gslr-file`), rather than writing into a fixed directory. See [requirement 2](module_requirements.md#2-a-command-line-interface).
-- **Years:** integer calendar years, from `--pyear-start` to `--pyear-end` inclusive, every `--pyear-step` years. Every module in an experiment uses the same years.
+- **Years:** integer calendar years, from `--pyear-start` to `--pyear-end` inclusive, every `--pyear-step` years. Every module in an experiment uses the same years. Climate projections are the exception: they usually cover a longer period.
 - **Samples:** an integer index `0 … nsamps-1`, with `nsamps` set by the `--nsamps` option. Every module in an experiment uses the same number of samples.
 - **Sea-level change:** in millimetres (`units: "mm"`), relative to `--baseyear`. That is, a sample's value is zero in the base year. Write `sea_level_change` as `float64`.
-- **Global attributes:** every file records the `scenario` and `baseyear` it was run with. We also recommend using the [CF](https://cfconventions.org/) attributes `Conventions`, `title`, `source` (module name and version) and `history` (date and time that dataset was created).
+- **Global attributes:** every file records the `scenario` and `baseyear` it was run with, except climate files, which don't have a `baseyear`. We also recommend using the [CF](https://cfconventions.org/) attributes `Conventions`, `title`, `source` (module name and version) and `history` (date and time that dataset was created).
 
 ## Climate projections
 
@@ -23,6 +25,73 @@ If you're unsure which format applies to your module, reach out to the FACTS dev
 **Read by:** temperature-driven sea-level modules, through the climate file the experiment passes them (for example `--climate-data-file`).
 
 You only write this format if you're developing a climate module. Most contributors only read it. The climate module writes several files; most sea-level modules read the combined one, `climate.nc`, though it is not required that they do (*hint:* the sea-level module will read whichever climate module output, i.e., `climate.nc` or `gsat.nc`, is specified under the `climate-data-file` entry of the module's entry in the [FACTS-module-registry](https://github.com/fact-sealevel/facts-module-registry)).
+
+Each file must have:
+
+| Item | Requirement |
+|---|---|
+| Location in file | Variables at the root of the file, not in a group |
+| Dimensions | `sample`, `year`. Ocean temperature also has `layer` if the module projects more than one ocean layer |
+| `sample` | As in [Conventions for every format](#conventions-for-every-format) |
+| `year` | Integer calendar years |
+| Data type | `float32` |
+| Global attributes | `scenario`, and `centered`: the period that values are relative to, for example `1850-1900 mean`. Recommended: `Conventions`, `title`, `source`, `history` |
+
+Use these variable names and units:
+
+| Variable | Description | Units |
+|---|---|---|
+| `surface_temperature` | Global mean surface air temperature | `degC` |
+| `deep_ocean_temperature` | Deep ocean temperature | `degC` |
+| `ocean_heat_content` | Ocean heat content | `J` |
+
+`climate.nc` holds all three variables. The other files, such as `gsat.nc`, hold one each.
+
+### Reading climate projections
+
+```python
+import xarray as xr
+
+climate = xr.open_dataset(climate_data_file)
+gsat = climate["surface_temperature"]  # dims: (sample, year)
+```
+
+- **Select dimensions by name**, for example `gsat.sel(year=2050)`, rather than by position. The order of dimensions differs between the new and legacy layouts.
+- **Check the scenario.** If your module takes a `--scenario` option, stop with an error if it doesn't match the file's `scenario` attribute.
+- **Select the years you need.** The file usually covers more years than your projections.
+- **Don't assume a sample count.** Get it from the `sample` dimension, rather than assuming it equals `nsamps`.
+
+### Legacy climate layout
+
+Released versions of `fair-temperature` (up to 0.2.1) and `fair2-climate` (up to 0.1.0) write this layout. Variable names and units are the same as in the new one.
+
+| Item | `climate.nc` | Single-variable files, such as `gsat.nc` |
+|---|---|---|
+| Location in file | A group named after the scenario, for example `ssp245` | Root |
+| Dimensions | `years`, `samples`; ocean temperature from `fair2-climate` also has `layers` | `samples`, `years`, `locations`; ocean temperature from `fair2-climate` also has `layers` |
+| `locations`, `lat`, `lon` | Not included | `locations` has length 1 and value `-1`; `lat` and `lon` are `inf` |
+| Global attributes | `Scenario`, `Centered` | `Scenario`, `Centered` |
+
+To read `climate.nc` in this layout, open the scenario's group:
+
+```python
+climate = xr.open_dataset(climate_data_file, group=scenario)
+```
+
+**During the transition**, the next releases of `fair-temperature` and `fair2-climate` will write two extra files in this layout, so that existing sea-level modules keep working:
+
+| File | Same layout as | Output name in the module registry |
+|---|---|---|
+| `legacy_climate.nc` | `climate.nc` in the table above | `output-legacy-climate-file` |
+| `legacy_gsat.nc` | `gsat.nc` in the table above | `output-legacy-gsat-file` |
+
+A sea-level module's registry entry sets which file it reads, in the `climate_step_output` field of its climate input. For example, a module that only reads the legacy layout uses:
+
+```yaml
+climate_step_output: "output-legacy-climate-file"
+```
+
+The legacy files are temporary, and will be removed once no module in the registry uses them. **New sea-level modules should read the new layout**, with `climate_step_output: "output-climate-file"`. Until the new climate module releases are in the registry, that file is still in the legacy layout, so support both for now. New climate modules should write only the new layout.
 
 ## Global mean sea-level (GMSL) projections
 
@@ -153,6 +222,9 @@ Don't use this layout for new modules.
 | `lat`, `lon` | Variables on `location`: each location's latitude and longitude |
 | Global attributes | `scenario`, `baseyear`; `budget_term` if the file holds one budget term |
 
+### Legacy RSL layout
+
+Existing modules, including grd-fingerprint and facts-total, still write RSL projections with the plural dimension names `samples`, `years` and `locations`, and usually as `float32`. The format is otherwise the same. Don't use this layout for new modules.
 
 ## Extreme sea-level (ESL) projections
 
