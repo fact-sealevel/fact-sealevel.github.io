@@ -234,3 +234,13 @@ mkdir -p data/module_specific_input_data/cvae2
 curl -L https://zenodo.org/records/25364234/files/cvae2_landice_project_data.tgz -o data/module_specific_input_data/cvae2/cvae2_landice_project_data.tgz
 tar -xzf data/module_specific_input_data/cvae2/cvae2_landice_project_data.tgz -C data/module_specific_input_data/cvae2
 ```
+### lin26-ais
+
+Download size: 16 MB
+
+```bash
+mkdir -p data/module_specific_input_data/lin26-ais
+curl -L https://zenodo.org/api/records/24562702/files/lin26-ais-inputs.tgz/content -o data/module_specific_input_data/lin26-ais/lin26-ais-inputs.tgz
+tar -xzf data/module_specific_input_data/lin26-ais/lin26-ais-inputs.tgz -C data/module_specific_input_data/lin26-ais
+mv data/module_specific_input_data/lin26-ais/data/* data/module_specific_input_data/lin26-ais && rmdir data/module_specific_input_data/lin26-ais/data 
+```

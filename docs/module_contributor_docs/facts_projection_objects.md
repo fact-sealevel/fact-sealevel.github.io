@@ -153,6 +153,9 @@ Don't use this layout for new modules.
 | `lat`, `lon` | Variables on `location`: each location's latitude and longitude |
 | Global attributes | `scenario`, `baseyear`; `budget_term` if the file holds one budget term |
 
+### Legacy RSL layout
+
+Existing modules, including grd-fingerprint and facts-total, still write RSL projections with the plural dimension names `samples`, `years` and `locations`, and usually as `float32`. The format is otherwise the same. Don't use this layout for new modules.
 
 ## Extreme sea-level (ESL) projections
 
