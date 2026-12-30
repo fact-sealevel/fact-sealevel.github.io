@@ -207,4 +207,5 @@ Download size: 16 MB
 mkdir -p data/module_specific_input_data/lin26-ais
 curl -L https://zenodo.org/api/records/24562702/files/lin26-ais-inputs.tgz/content -o data/module_specific_input_data/lin26-ais/lin26-ais-inputs.tgz
 tar -xzf data/module_specific_input_data/lin26-ais/lin26-ais-inputs.tgz -C data/module_specific_input_data/lin26-ais
+mv data/module_specific_input_data/lin26-ais/data/* data/module_specific_input_data/lin26-ais && rmdir data/module_specific_input_data/lin26-ais/data 
 ```
